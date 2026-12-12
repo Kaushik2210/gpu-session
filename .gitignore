@@ -1,0 +1,5 @@
+.venv/
+work/
+log.txt
+send-this-back.zip
+__pycache__/
