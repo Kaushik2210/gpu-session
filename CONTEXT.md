@@ -25,13 +25,18 @@ They have passed their tests in a CPU simulator. The session answers:
 
 - Are they still correct on real hardware? (step 1)
 - How fast is each, and does shared memory actually help? (step 2)
+- Does a plain CUDA C++ rewrite of the same three kernels agree with the reference, and is it as
+  fast as the Numba version? (step 3, new)
+
+A first run on an RTX 5060 found the table kernels far slower than memory speed. The likely cause
+was float64 arithmetic from bare `2.0` constants, now fixed. Rerunning shows whether that was it.
 
 ### 2. Scheduler timing ([scheduler-playground](https://github.com/Kaushik2210/scheduler-playground))
 
 Every 0.5 ms a base station decides which user gets which slice of spectrum. On
 a CPU, a simple scheduler keeps up with a few hundred users and a learned
 (neural) one misses the deadline with only 10. The session measures both on the
-CPU and the GPU of the same PC (steps 3 and 4).
+CPU and the GPU of the same PC (steps 4 and 5).
 
 ## What to expect
 
@@ -43,8 +48,8 @@ Nobody knows the numbers yet. Possible surprises:
 
 ## What happens with the results
 
-The zip holds up to three result tables (`gpu_benchmark.md`, `speed_cpu.md`,
-`speed_gpu.md`) and `log.txt`. Kaushik copies the tables into the `results/`
+The zip holds up to four result tables (`gpu_benchmark.md`, `raw_cuda_benchmark.md`,
+`speed_cpu.md`, `speed_gpu.md`) and `log.txt`. Kaushik copies the tables into the `results/`
 folder of each project and updates the READMEs, naming the GPU they came from.
 
 The two `speed_*.md` files must be compared with each other, from the same PC,

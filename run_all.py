@@ -30,6 +30,7 @@ PACKAGES = ["numpy<2.5","matplotlib", "pytest", "numba-cuda[cu12]", "cupy-cuda12
 STEPS = [
     ("Check the demapper gives correct answers", "cuda-demapper", ["-m", "pytest", "-q"], None),
     ("Time the demapper kernels", "cuda-demapper", ["benchmark_gpu.py"], "results/gpu_benchmark.md"),
+    ("Time the plain CUDA C++ demapper", "cuda-demapper", ["benchmark_raw.py"], "results/raw_cuda_benchmark.md"),
     ("Time the scheduler on the CPU", "scheduler-playground", ["benchmark_speed.py"], "results/speed_cpu.md"),
     ("Time the scheduler on the GPU", "scheduler-playground", ["benchmark_speed.py", "--gpu"], "results/speed_gpu.md"),
 ]

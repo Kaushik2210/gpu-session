@@ -56,7 +56,7 @@ cd gpu-session
 python run_all.py
 ```
 
-It prints what it is doing and ends with a summary of four steps, each marked
+It prints what it is doing and ends with a summary of five steps, each marked
 `OK` or `FAILED`.
 
 ## 4. Send the results back
