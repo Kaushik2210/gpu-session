@@ -24,7 +24,7 @@ LOG = HERE / "log.txt"
 ZIP = HERE / "send-this-back.zip"
 
 REPOS = ["cuda-demapper", "scheduler-playground"]
-PACKAGES = ["numpy<2.6", "matplotlib", "pytest", "numba-cuda[cu12]", "cupy-cuda12x[ctk]"]
+PACKAGES = ["numpy<2.5","matplotlib", "pytest", "numba-cuda[cu12]", "cupy-cuda12x[ctk]"]
 
 # (name, repo, command, result file it should produce)
 STEPS = [
